@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "target": "es2019",
+    "types": [
+      "node",
+      "@wdio/globals/types",
+      "@wdio/mocha-framework",
+      "expect-webdriverio"
+    ],
+    "noPropertyAccessFromIndexSignature": false,
+    "moduleResolution": "node",
+    "noEmit": true
+  },
+  "include": [
+    "test/**/*.ts",
+    "wdio.conf.ts"
+  ]
+}

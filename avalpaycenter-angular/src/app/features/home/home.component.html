@@ -1,0 +1,270 @@
+<app-header></app-header>
+
+<main class="home">
+  <!-- Payment Intelligence Demo Controls -->
+  <div class="pi-demo-controls" *ngIf="showPaymentIntelligence()">
+    <div class="container">
+      <div class="demo-panel">
+        <div class="demo-header">
+          <h3>🎮 PAYMENT INTELLIGENCE - MODO DEMO</h3>
+          <button class="btn-toggle" type="button" (click)="togglePaymentIntelligence()">
+            {{ showPaymentIntelligence() ? '👁️ Ocultar' : '👁️ Mostrar' }}
+          </button>
+        </div>
+        <div class="demo-actions">
+          <button class="btn-demo" type="button" (click)="triggerDuplicateAlert()">
+            🔴 Simular Alerta de Duplicado
+          </button>
+          <button class="btn-demo" type="button">
+            📊 Ver Score Completo
+          </button>
+          <button class="btn-demo" type="button">
+            💡 Actualizar Recomendaciones
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Intelligence Recommendation Banner -->
+  <app-pi-recommendation-banner *ngIf="showPaymentIntelligence()"></app-pi-recommendation-banner>
+
+  <!-- Hero Section -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__header">
+          <a href="/" class="hero__link hero__link--active">Inicio</a>
+          <span class="hero__separator">/</span>
+          <a href="/gestiona" class="hero__link">Gestiona tus pagos</a>
+        </div>
+        
+        <div class="hero__banks">
+          <button class="hero__bank-circle hero__bank-circle--blue-dark" aria-label="Banco de Bogotá"></button>
+          <button class="hero__bank-circle hero__bank-circle--red" aria-label="Banco de Occidente"></button>
+          <button class="hero__bank-circle hero__bank-circle--blue-light" aria-label="Banco Popular"></button>
+          <button class="hero__bank-circle hero__bank-circle--green" aria-label="AV Villas"></button>
+        </div>
+
+        <h2 class="hero__greeting">¡Hola Jaime!</h2>
+
+        <div class="hero__search-wrapper">
+          <h1 id="hero-heading" class="hero__title">¿Qué deseas pagar hoy?</h1>
+          <div class="hero__search">
+            <app-search-bar (search)="onSearch($event)"></app-search-bar>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner Section -->
+  <section class="banner" id="promo-banner" aria-labelledby="banner-heading">
+    <div class="container">
+      <div class="banner__card">
+        <img 
+          src="/assets/images/banner.png" 
+          alt="Banner promocional AvalPayCenter" 
+          class="banner__image"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Frequent Payments Section -->
+  <section class="frequent-payments" id="pagos-frecuentes" aria-labelledby="frequent-payments-heading">
+    <div class="container">
+      <div class="frequent-payments__card">
+        <div class="frequent-payments__header">
+          <h2 id="frequent-payments-heading" class="frequent-payments__title">Pagos Frecuentes</h2>
+        </div>
+        
+        <div class="frequent-payments__grid">
+          <app-category-card 
+            *ngFor="let category of categories" 
+            [category]="category"
+          ></app-category-card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pending Invoices Section -->
+  <section class="pending-invoices" id="facturas-pendientes" aria-labelledby="pending-invoices-heading">
+    <div class="container">
+      <div class="pending-invoices__card">
+        <div class="pending-invoices__header">
+          <h2 id="pending-invoices-heading" class="pending-invoices__title">
+            Facturas pendientes de pago
+            <span class="pending-invoices__badge">{{ pendingInvoices.length }}</span>
+          </h2>
+        </div>
+        
+        <div class="pending-invoices__content">
+          <p class="pending-invoices__empty" *ngIf="pendingInvoices.length === 0">
+            No tienes facturas pendientes
+          </p>
+          <div class="pending-invoices__grid" *ngIf="pendingInvoices.length > 0">
+            <a href="#" class="pending-invoices__card" *ngFor="let invoice of pendingInvoices">
+              <div class="pending-invoices__logo-wrapper">
+                <img 
+                  [src]="invoice.logo" 
+                  [alt]="invoice.company"
+                  class="pending-invoices__logo"
+                />
+              </div>
+              <div class="pending-invoices__card-content">
+                <p class="pending-invoices__description">
+                  <span class="pending-invoices__company">{{ invoice.company }}</span>
+                  <span class="pending-invoices__separator"> - </span>
+                  <span class="pending-invoices__product">{{ invoice.productType }}</span>
+                </p>
+                <p class="pending-invoices__reference">{{ invoice.reference }}</p>
+                <p class="pending-invoices__amount">
+                  <span class="pending-invoices__amount-label">Valor: </span>
+                  <span class="pending-invoices__amount-value">{{ invoice.amount | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registered Payments Section -->
+  <section class="registered-payments" id="pagos-inscritos" aria-labelledby="registered-payments-heading">
+    <div class="container">
+      <div class="registered-payments__card">
+        <div class="registered-payments__header">
+          <h2 id="registered-payments-heading" class="registered-payments__title">Pagos inscritos</h2>
+        </div>
+        
+        <div class="registered-payments__content">
+          <p class="registered-payments__empty" *ngIf="registeredPayments.length === 0">
+            No tienes pagos inscritos
+          </p>
+          <div class="registered-payments__grid" *ngIf="registeredPayments.length > 0">
+            <a href="#" class="registered-payments__card" *ngFor="let payment of registeredPayments">
+              <div class="registered-payments__logo-wrapper">
+                <img 
+                  [src]="payment.logo" 
+                  [alt]="payment.company"
+                  class="registered-payments__logo"
+                />
+              </div>
+              <div class="registered-payments__card-content">
+                <p class="registered-payments__description">
+                  <span class="registered-payments__company">{{ payment.company }}</span>
+                  <span class="registered-payments__separator"> - </span>
+                  <span class="registered-payments__product">{{ payment.productType }}</span>
+                </p>
+                <p class="registered-payments__reference">{{ payment.reference }}</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payment History Section -->
+  <section class="payment-history" id="historico-pagos" aria-labelledby="payment-history-heading">
+    <div class="container">
+      <div class="payment-history__card">
+        <div class="payment-history__header">
+          <h2 id="payment-history-heading" class="payment-history__title">Histórico de pagos</h2>
+        </div>
+        
+        <div class="payment-history__content">
+          <p class="payment-history__empty" *ngIf="paymentHistory.length === 0">
+            No tienes historial de pagos
+          </p>
+          <div class="payment-history__table-wrapper" *ngIf="paymentHistory.length > 0">
+            <table class="payment-history__table">
+              <thead class="payment-history__thead">
+                <tr class="payment-history__header-row">
+                  <th class="payment-history__th payment-history__th--sortable">
+                    <div class="payment-history__th-content">
+                      <div class="payment-history__sort-arrows">
+                        <svg class="payment-history__sort-arrow payment-history__sort-arrow--up" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M7 3L7 11M7 3L4 6M7 3L10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <svg class="payment-history__sort-arrow payment-history__sort-arrow--down" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M7 11L7 3M7 11L10 8M7 11L4 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <span>Servicio</span>
+                    </div>
+                  </th>
+                  <th class="payment-history__th payment-history__th--sortable">
+                    <div class="payment-history__th-content">
+                      <div class="payment-history__sort-arrows">
+                        <svg class="payment-history__sort-arrow payment-history__sort-arrow--up" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M7 3L7 11M7 3L4 6M7 3L10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <svg class="payment-history__sort-arrow payment-history__sort-arrow--down" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M7 11L7 3M7 11L10 8M7 11L4 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <span>Fecha</span>
+                    </div>
+                  </th>
+                  <th class="payment-history__th">Valor</th>
+                  <th class="payment-history__th">Estado</th>
+                  <th class="payment-history__th">Referencia de Pago</th>
+                  <th class="payment-history__th payment-history__th--no-label"></th>
+                </tr>
+              </thead>
+              <tbody class="payment-history__tbody">
+                <tr class="payment-history__row" *ngFor="let payment of paymentHistory">
+                  <td class="payment-history__td payment-history__td--service">{{ payment.service }}</td>
+                  <td class="payment-history__td payment-history__td--date">
+                    <div class="payment-history__date-content">
+                      <span class="payment-history__date-text">{{ payment.date }}</span>
+                      <span class="payment-history__time-text">{{ payment.time }}</span>
+                    </div>
+                  </td>
+                  <td class="payment-history__td payment-history__td--amount">{{ payment.amount | currency:'COP':'symbol-narrow':'1.0-0' }}</td>
+                  <td class="payment-history__td payment-history__td--status">
+                    <span class="payment-history__status" [class.payment-history__status--approved]="payment.status === 'Aprobado'" [class.payment-history__status--pending]="payment.status === 'Pendiente'" [class.payment-history__status--rejected]="payment.status === 'Rechazado'">
+                      {{ payment.status }}
+                    </span>
+                  </td>
+                  <td class="payment-history__td payment-history__td--reference">
+                    <div class="payment-history__reference-content">
+                      <span class="payment-history__reference-number">{{ payment.reference }}</span>
+                      <span class="payment-history__reference-type">PSE</span>
+                    </div>
+                  </td>
+                  <td class="payment-history__td payment-history__td--action">
+                    <button class="payment-history__action-btn" aria-label="Ver comprobante de pago">
+                      Ver comprobante
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Help Button -->
+  <button class="help-button" aria-label="Ayuda" title="¿Necesitas ayuda?">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9.09 9C9.3251 8.33167 9.78915 7.76811 10.4 7.40913C11.0108 7.05016 11.7289 6.91894 12.4272 7.03871C13.1255 7.15848 13.7588 7.52152 14.2151 8.06353C14.6713 8.60553 14.9211 9.29152 14.92 10C14.92 12 11.92 13 11.92 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 17H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- Payment Intelligence Widget -->
+  <app-pi-widget *ngIf="showPaymentIntelligence()"></app-pi-widget>
+
+  <!-- Payment Intelligence Alert Modal -->
+  <app-pi-alert-modal></app-pi-alert-modal>
+</main>
+
+<app-footer></app-footer>

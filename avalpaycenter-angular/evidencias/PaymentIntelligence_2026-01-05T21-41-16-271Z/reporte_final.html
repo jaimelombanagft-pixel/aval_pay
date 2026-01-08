@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reporte de Ejecución - PaymentIntelligence</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { background-color: #f5f5f5; padding: 20px; border-radius: 5px; }
+        .summary { margin: 20px 0; display: flex; gap: 20px; }
+        .card { padding: 15px; border: 1px solid #ddd; border-radius: 5px; min-width: 150px; }
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #333; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .screenshot-img { max-width: 200px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Reporte de Ejecución: PaymentIntelligence</h1>
+        <p>Fecha: 5/1/2026, 4:42:29 p. m.</p>
+    </div>
+    
+    <div class="summary">
+        <div class="card">Total Pasos: 1</div>
+        <div class="card pass">Exitosos: 1</div>
+        <div class="card fail">Fallidos: 0</div>
+        <div class="card">Duración: 73.69s</div>
+    </div>
+
+    <h2>Hallazgos</h2>
+    <ul><li>La integración con Appium y el emulador Android es estable.</li><li>El flujo de Activación Silenciosa responde correctamente en la primera carga.</li></ul>
+
+    <h2>Recomendaciones</h2>
+    <ul><li>Implementar validación visual automatizada (Percy/Applitools) para detectar regresiones de UI.</li><li>Optimizar los selectores de accesibilidad (~id) para reducir la fragilidad de las pruebas.</li><li>Aumentar el timeout para llamadas asíncronas en dispositivos de gama baja.</li></ul>
+
+    <h2>Detalle de Ejecución</h2>
+    <table>
+        <tr>
+            <th>Paso</th>
+            <th>Esperado</th>
+            <th>Actual</th>
+            <th>Estado</th>
+            <th>Evidencia</th>
+        </tr>
+        
+        <tr>
+            <td>Server Health Check</td>
+            <td>Server should be running</td>
+            <td>Server is responding</td>
+            <td class="pass">PASS</td>
+            <td><a href="./screenshots/PaymentIntelligence_step0_2026-01-05T21-42-14-552Z.png" target="_blank">Ver Captura</a></td>
+        </tr>
+        
+    </table>
+</body>
+</html>

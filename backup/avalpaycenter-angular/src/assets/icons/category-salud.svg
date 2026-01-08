@@ -1,0 +1,5 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Heart with Cross Icon - Salud y Medicina -->
+  <path d="M32 52L14 34C6 26 6 14 14 6C22 -2 34 -2 32 10C30 -2 42 -2 50 6C58 14 58 26 50 34L32 52Z" fill="white" stroke="white" stroke-width="2"/>
+  <path d="M32 20V36M24 28H40" stroke="#E31E24" stroke-width="3" stroke-linecap="round"/>
+</svg>

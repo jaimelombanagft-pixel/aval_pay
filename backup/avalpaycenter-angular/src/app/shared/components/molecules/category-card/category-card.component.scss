@@ -1,0 +1,107 @@
+.category-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all var(--transition-base);
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid var(--color-gray-200);
+
+  &--clickable {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+      .category-card__logo-wrapper {
+        background-color: var(--color-gray-100);
+      }
+    }
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    height: 100%;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+  }
+
+  &__logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-white);
+    padding: var(--spacing-xl) var(--spacing-lg);
+    min-height: 150px;
+    transition: background-color var(--transition-base);
+
+    @media (max-width: 768px) {
+      min-height: 120px;
+      padding: var(--spacing-lg) var(--spacing-md);
+    }
+  }
+
+  &__logo {
+    max-width: 100%;
+    max-height: 100px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    @media (max-width: 768px) {
+      max-height: 80px;
+    }
+
+    &--small {
+      max-height: 70px;
+
+      @media (max-width: 768px) {
+        max-height: 55px;
+      }
+    }
+  }
+
+  &__content {
+    padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg);
+    background-color: var(--color-white);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  &__description {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-gray-900);
+    line-height: 1.4;
+    font-weight: var(--font-weight-medium);
+  }
+
+  &__bank {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__separator {
+    color: var(--color-gray-600);
+  }
+
+  &__product {
+    color: var(--color-gray-700);
+  }
+
+  &__reference {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-gray-600);
+    line-height: 1.4;
+  }
+}
